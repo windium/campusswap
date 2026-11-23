@@ -1,0 +1,22 @@
+{
+  "name": "campusswap-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "REST API for CampusSwap",
+  "scripts": {
+    "dev": "node --watch --env-file=.env src/index.js",
+    "start": "node --env-file=.env src/index.js",
+    "db:init": "node --env-file=.env db/init.js",
+    "db:seed": "node --env-file=.env db/seed.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.3.0",
+    "jose": "^6.3.1",
+    "pg": "^8.23.1"
+  }
+}
