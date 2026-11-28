@@ -1,0 +1,121 @@
+/* Inbox */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.list li + li {
+  border-top: 1px solid var(--color-border);
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: inherit;
+  text-decoration: none;
+}
+.row:hover {
+  background: var(--color-bg);
+}
+.thumb {
+  flex: 0 0 56px;
+  width: 56px;
+  height: 56px;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--color-border);
+}
+.rowText {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.rowTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.preview {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.unread .preview {
+  font-weight: 600;
+}
+.count {
+  min-width: 24px;
+  padding: 0 7px;
+  border-radius: 12px;
+  background: var(--color-primary);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 24px;
+  text-align: center;
+}
+
+/* Conversation */
+.thread {
+  list-style: none;
+  margin: 0;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  flex: 1;
+}
+.thread li {
+  max-width: min(75%, 520px);
+  padding: 8px 12px;
+  border-radius: 14px;
+}
+.thread li p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.thread time {
+  display: block;
+  font-size: 0.75rem;
+  opacity: 0.7;
+  text-align: right;
+}
+.theirs {
+  align-self: flex-start;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+.mine {
+  align-self: flex-end;
+  background: var(--color-primary);
+  color: #fff;
+}
+.thread li[aria-hidden] {
+  padding: 0;
+}
+.noMessages {
+  flex: 1;
+  padding: 24px 16px;
+  text-align: center;
+}
+
+.inputBar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 12px;
+  border-top: 1px solid var(--color-border);
+}
+.inputBar textarea {
+  flex: 1 1 240px;
+  resize: none;
+}
+.inputBar p {
+  flex-basis: 100%;
+  margin: 0;
+}
