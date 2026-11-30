@@ -1,9 +1,8 @@
-import { useCallback, useState } from 'react';
+import { useState } from 'react';
 import { Link, NavLink, useNavigate, useSearchParams } from 'react-router';
 import { useAuth } from '../hooks/useAuth.js';
 import { usePolling } from '../hooks/usePolling.js';
 import { useAppStore } from '../store/useAppStore.js';
-import { api } from '../api/client.js';
 import styles from './Navbar.module.css';
 
 const UNREAD_POLL_MS = 30_000;
@@ -17,12 +16,7 @@ export default function Navbar() {
   const [search, setSearch] = useState(searchParams.get('q') ?? '');
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const refreshUnread = useCallback(() => {
-    api
-      .get('/conversations/unread-count')
-      .then((data) => setUnreadCount(data.unreadCount))
-      .catch(() => {}); // the badge is not important enough to show an error
-  }, [setUnreadCount]);
+  const refreshUnread = useAppStore((s) => s.refreshUnread);
   usePolling(refreshUnread, UNREAD_POLL_MS, isLoggedIn);
 
   function handleSearch(event) {

@@ -15,8 +15,6 @@ export function createApp() {
   app.use(cors({ origin: config.clientOrigin }));
   app.use(express.json({ limit: '100kb' }));
 
-  app.get('/api/health', (req, res) => res.json({ ok: true }));
-
   app.use('/api/auth', authRouter);
   app.use('/api/listings', listingsRouter);
   app.use('/api/photos', photosRouter);

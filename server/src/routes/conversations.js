@@ -72,16 +72,6 @@ conversationsRouter.get('/', async (req, res) => {
   });
 });
 
-// GET /api/conversations/unread-count: total for the navbar badge.
-conversationsRouter.get('/unread-count', async (req, res) => {
-  const { rows } = await query(
-    `SELECT COALESCE(sum(${UNREAD_COUNT}), 0)::int AS total
-       FROM conversations c WHERE c.buyer_id = $1 OR c.seller_id = $1`,
-    [req.userId],
-  );
-  res.json({ unreadCount: rows[0].total });
-});
-
 // POST /api/conversations { listingId }: opens the buyer's conversation, or returns the existing one.
 conversationsRouter.post('/', async (req, res) => {
   const listingId = v.id(req.body?.listingId, 'listingId');

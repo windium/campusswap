@@ -11,7 +11,7 @@ import EmptyState from '../components/EmptyState.jsx';
 export default function InboxPage() {
   const [conversations, setConversations] = useState(null);
   const [error, setError] = useState('');
-  const setUnreadCount = useAppStore((s) => s.setUnreadCount);
+  const setUnreadFromInbox = useAppStore((s) => s.setUnreadFromInbox);
 
   const load = useCallback(
     (signal) => {
@@ -20,13 +20,13 @@ export default function InboxPage() {
         .get('/conversations', { signal })
         .then((data) => {
           setConversations(data.conversations);
-          setUnreadCount(data.conversations.reduce((sum, c) => sum + c.unreadCount, 0));
+          setUnreadFromInbox(data.conversations);
         })
         .catch((err) => {
           if (err.name !== 'AbortError') setError(err.message);
         });
     },
-    [setUnreadCount],
+    [setUnreadFromInbox],
   );
 
   useEffect(() => {

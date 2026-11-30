@@ -18,7 +18,7 @@ const POLL_MS = 10_000;
 export default function ConversationPage() {
   const { conversationId } = useParams();
   const { user } = useAuth();
-  const setUnreadCount = useAppStore((s) => s.setUnreadCount);
+  const refreshUnread = useAppStore((s) => s.refreshUnread);
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
 
@@ -29,10 +29,10 @@ export default function ConversationPage() {
         setData(result);
         setError('');
         // Opening the thread marked it as read, so refresh the navbar badge right away.
-        return api.get('/conversations/unread-count').then((r) => setUnreadCount(r.unreadCount));
+        refreshUnread();
       })
       .catch((err) => setError(err.message));
-  }, [conversationId, setUnreadCount]);
+  }, [conversationId, refreshUnread]);
 
   usePolling(load, POLL_MS, true);
 
