@@ -9,7 +9,8 @@ GitHub account, so the commit history shows who did what.
 - Server: auth (F1–F3), listings and photo upload API (F4–F8), search, filters, sorting, pagination,
   `GET /api/listings/mine` (F11 API), messaging API (F10)
 - Client base: Vite app, routing, `api/client.js` (stores the token with `tokenStore`), Navbar (search box
-  and unread badge), Zustand store, `usePolling`, Spinner / ErrorMessage / EmptyState / StatusBadge
+  and unread badge), Zustand store, `usePolling`, StatusBadge, first versions of Spinner / ErrorMessage /
+  EmptyState (owned by Ertuğrul, see task 11)
 - Messaging pages (F10): inbox and conversation, polling every 10 seconds
 
 Every page below still shows a "This page is not built yet" placeholder (`ComingSoon` in `client/src/App.jsx`).
@@ -97,9 +98,12 @@ validation work. Start with task 1: until login exists, the messaging pages only
 - Public profile: name, department, member since, grid of their listings.
 - Edit profile: name, department, phone. After saving call `updateUser(user)` from `useAuth()` so the navbar updates.
 
-### 11. Responsive pass
+### 11. Responsive pass and shared states
 
 - Check every page at 360 px wide and on desktop.
+- You own the shared loading, error and empty states (proposal 5.1). Selim added first versions of
+  `Spinner`, `ErrorMessage` and `EmptyState` for the messaging pages; review them, restyle or extend them,
+  and make sure every page uses them the same way.
 
 ## Together (Week 14)
 

@@ -36,6 +36,8 @@ npm install
 npm run dev
 ```
 
+API tests (server running with fresh demo data): `cd server && npm test`.
+
 Demo accounts after `npm run db:seed` (local testing only): `seller@demo.edu.tr`, `buyer@demo.edu.tr`,
 `student@demo.edu.tr`, all with the password `campusswap123`.
 
@@ -75,7 +77,7 @@ Protected endpoints need `Authorization: Bearer <token>`.
 | DELETE | `/listings/:id` | Owner | Done |
 | POST | `/photos` (raw image body) | Yes | Done |
 | GET | `/photos/:key` | No | Done |
-| GET | `/conversations`, `/conversations/unread-count` | Yes | Done |
+| GET | `/conversations` | Yes | Done |
 | POST | `/conversations` `{ listingId }` | Yes | Done |
 | GET, POST | `/conversations/:id/messages` | Participant | Done |
 | GET, PUT, DELETE | `/favorites`, `/favorites/:listingId` | Yes | To do (see docs/TASKS.md) |
