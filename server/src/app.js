@@ -5,6 +5,7 @@ import { config } from './config.js';
 import { authRouter } from './routes/auth.js';
 import { listingsRouter } from './routes/listings.js';
 import { photosRouter } from './routes/photos.js';
+import { favoritesRouter } from './routes/favorites.js';
 import { conversationsRouter } from './routes/conversations.js';
 import { notFoundHandler, errorHandler } from './middleware/errors.js';
 
@@ -19,7 +20,8 @@ export function createApp() {
   app.use('/api/listings', listingsRouter);
   app.use('/api/photos', photosRouter);
   app.use('/api/conversations', conversationsRouter);
-  // TODO (Ertuğrul): mount favoritesRouter at /api/favorites and usersRouter at /api/users.
+  app.use('/api/favorites', favoritesRouter);
+  // TODO (Ertuğrul): mount usersRouter at /api/users.
   // See docs/TASKS.md for the endpoints.
 
   app.use('/api', notFoundHandler);
