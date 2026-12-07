@@ -1,8 +1,9 @@
-import { Route, Routes, useParams } from 'react-router';
+import { Route, Routes, useParams, useSearchParams } from 'react-router';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import Navbar from './components/Navbar.jsx';
 import ComingSoon from './components/ComingSoon.jsx';
+import BrowsePage from './pages/BrowsePage.jsx';
 import InboxPage from './pages/InboxPage.jsx';
 import ConversationPage from './pages/ConversationPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -14,13 +15,14 @@ function ConversationRoute() {
 }
 
 export default function App() {
+  const [params] = useSearchParams();
   return (
     <>
-      <Navbar />
+      <Navbar key={params.get('q')} />
       <main>
         <Routes>
           {/* Public pages */}
-          <Route path="/" element={<ComingSoon title="Browse listings" feature="F6, F7" />} />
+          <Route path="/" element={<BrowsePage />} />
           <Route path="/listings/:id" element={<ComingSoon title="Listing detail" feature="F8" />} />
           <Route path="/users/:id" element={<ComingSoon title="Seller profile" feature="F12" />} />
           <Route path="/login" element={<AuthPage key="login" />} />
