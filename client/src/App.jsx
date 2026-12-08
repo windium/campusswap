@@ -4,6 +4,7 @@ import AuthPage from './pages/AuthPage.jsx';
 import Navbar from './components/Navbar.jsx';
 import ComingSoon from './components/ComingSoon.jsx';
 import BrowsePage from './pages/BrowsePage.jsx';
+import ListingDetailPage from './pages/ListingDetailPage.jsx';
 import InboxPage from './pages/InboxPage.jsx';
 import ConversationPage from './pages/ConversationPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -23,7 +24,7 @@ export default function App() {
         <Routes>
           {/* Public pages */}
           <Route path="/" element={<BrowsePage />} />
-          <Route path="/listings/:id" element={<ComingSoon title="Listing detail" feature="F8" />} />
+          <Route path="/listings/:id" element={<ListingDetailPage />} />
           <Route path="/users/:id" element={<ComingSoon title="Seller profile" feature="F12" />} />
           <Route path="/login" element={<AuthPage key="login" />} />
           <Route path="/register" element={<AuthPage key="register" signup />} />

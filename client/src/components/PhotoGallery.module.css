@@ -1,0 +1,33 @@
+.large {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: contain;
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.thumbs {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.thumbs button {
+  cursor: pointer;
+  width: min(22%, 92px);
+  padding: 2px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--color-surface);
+}
+
+.thumbs button[aria-pressed="true"] {
+  border-color: var(--color-primary);
+}
+
+.thumbs img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 4px;
+}
