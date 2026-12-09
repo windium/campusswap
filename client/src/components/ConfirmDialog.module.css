@@ -1,0 +1,9 @@
+.dialog {
+  width: min(420px, 92%);
+  padding: 24px;
+  overflow-wrap: anywhere;
+  color: var(--color-text);
+}
+
+.dialog::backdrop { background: rgb(20 30 48 / 48%); }
+.dialog div { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; }

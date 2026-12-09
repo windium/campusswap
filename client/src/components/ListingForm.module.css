@@ -1,0 +1,48 @@
+.form {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(18px, 3vw, 32px);
+}
+
+.form fieldset {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+}
+
+.form textarea { resize: vertical; }
+.form input[type=file] { margin: 8px 0; max-width: 100%; }
+
+.pair, .photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+
+.photos {
+  grid-template-columns: repeat(auto-fill, minmax(114px, 1fr));
+  gap: 12px;
+}
+
+.photos img {
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: var(--radius);
+  margin-bottom: 6px;
+}
+
+.photos button { width: 100%; padding: 6px; }
+
+.actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+@media (max-width: 560px) {
+  .pair { grid-template-columns: 1fr; }
+}

@@ -5,6 +5,8 @@ import Navbar from './components/Navbar.jsx';
 import ComingSoon from './components/ComingSoon.jsx';
 import BrowsePage from './pages/BrowsePage.jsx';
 import ListingDetailPage from './pages/ListingDetailPage.jsx';
+import SellPage from './pages/SellPage.jsx';
+import EditListingPage from './pages/EditListingPage.jsx';
 import InboxPage from './pages/InboxPage.jsx';
 import ConversationPage from './pages/ConversationPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -30,8 +32,8 @@ export default function App() {
           <Route path="/register" element={<AuthPage key="register" signup />} />
 
           <Route element={<ProtectedRoute />}>
-            <Route path="/sell" element={<ComingSoon title="Sell an item" feature="F4" />} />
-            <Route path="/listings/:id/edit" element={<ComingSoon title="Edit listing" feature="F5" />} />
+            <Route path="/sell" element={<SellPage />} />
+            <Route path="/listings/:id/edit" element={<EditListingPage />} />
             <Route path="/my-listings" element={<ComingSoon title="My listings" feature="F11" />} />
             <Route path="/favorites" element={<ComingSoon title="Favorites" feature="F9" />} />
             <Route path="/profile" element={<ComingSoon title="Edit profile" feature="F12" />} />
