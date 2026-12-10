@@ -1,4 +1,7 @@
-import { Route, Routes, useParams, useSearchParams } from 'react-router';
+import { useEffect } from 'react';
+import { useAuth } from './hooks/useAuth.js';
+import { useAppStore } from './store/useAppStore.js';
+import { Route, Routes, useMatch, useParams, useSearchParams } from 'react-router';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import AuthPage from './pages/AuthPage.jsx';
 import Navbar from './components/Navbar.jsx';
@@ -7,6 +10,7 @@ import BrowsePage from './pages/BrowsePage.jsx';
 import ListingDetailPage from './pages/ListingDetailPage.jsx';
 import SellPage from './pages/SellPage.jsx';
 import EditListingPage from './pages/EditListingPage.jsx';
+import FavoritesPage from './pages/FavoritesPage.jsx';
 import InboxPage from './pages/InboxPage.jsx';
 import ConversationPage from './pages/ConversationPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
@@ -18,6 +22,17 @@ function ConversationRoute() {
 }
 
 export default function App() {
+  const { user } = useAuth();
+  const userId = user?.id;
+  const viewingFavorites = !!useMatch('/favorites');
+  const loadFavorites = useAppStore((s) => s.loadFavorites);
+  const resetFavorites = useAppStore((s) => s.resetFavorites);
+
+  useEffect(() => {
+    if (userId) loadFavorites();
+    else resetFavorites();
+  }, [userId, viewingFavorites, loadFavorites, resetFavorites]);
+
   const [params] = useSearchParams();
   return (
     <>
@@ -35,7 +50,7 @@ export default function App() {
             <Route path="/sell" element={<SellPage />} />
             <Route path="/listings/:id/edit" element={<EditListingPage />} />
             <Route path="/my-listings" element={<ComingSoon title="My listings" feature="F11" />} />
-            <Route path="/favorites" element={<ComingSoon title="Favorites" feature="F9" />} />
+            <Route path="/favorites" element={<FavoritesPage />} />
             <Route path="/profile" element={<ComingSoon title="Edit profile" feature="F12" />} />
             <Route path="/messages" element={<InboxPage />} />
             <Route path="/messages/:conversationId" element={<ConversationRoute />} />

@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { photoSrc } from '../api/client.js';
+import FavoriteButton from './FavoriteButton.jsx';
 import PriceTag from './PriceTag.jsx';
 import StatusBadge from './StatusBadge.jsx';
 import styles from './Listings.module.css';
@@ -18,6 +19,7 @@ export default function ListingCard({ listing }) {
           <small className="muted">{listing.category} · {listing.condition}</small>
         </div>
       </Link>
+      <FavoriteButton listingId={listing.id} />
     </article>
   );
 }
