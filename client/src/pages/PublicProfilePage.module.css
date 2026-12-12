@@ -1,0 +1,12 @@
+.profile {
+  margin-bottom: 28px;
+  padding: 24px;
+  overflow-wrap: anywhere;
+}
+
+.profile h1 { margin-bottom: 4px; }
+
+.profile small {
+  display: block;
+  margin-top: 8px;
+}
