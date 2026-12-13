@@ -15,6 +15,7 @@ import PublicProfilePage from './pages/PublicProfilePage.jsx';
 import EditProfilePage from './pages/EditProfilePage.jsx';
 import InboxPage from './pages/InboxPage.jsx';
 import ConversationPage from './pages/ConversationPage.jsx';
+import styles from './App.module.css';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 
 // A new key per conversation, so switching threads starts with a clean page.
@@ -37,7 +38,7 @@ export default function App() {
 
   const [params] = useSearchParams();
   return (
-    <>
+    <div className={styles.app}>
       <Navbar key={params.get('q')} />
       <main>
         <Routes>
@@ -61,6 +62,6 @@ export default function App() {
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </main>
-    </>
+    </div>
   );
 }

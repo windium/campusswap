@@ -1,0 +1,43 @@
+.app main {
+  overflow-wrap: anywhere;
+}
+
+.app > header nav > div > button {
+  display: block;
+  max-width: 12rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Keep the search next to the logo and give navigation a full row on phones. */
+@media (max-width: 760px) {
+  .app > header > div {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 4px 12px;
+    padding-block: 8px;
+  }
+
+  .app > header form {
+    order: 0;
+    max-width: none;
+  }
+
+  .app > header nav {
+    grid-column: 1 / -1;
+    justify-content: space-between;
+    width: 100%;
+    gap: 2px;
+    font-size: 0.875rem;
+    flex-wrap: wrap;
+  }
+
+  .app > header nav > a, .app > header nav > div > button {
+    padding: 9px 5px;
+    white-space: nowrap;
+  }
+
+  .app > header nav > div > button { max-width: 26vw; }
+  .app main h1 { font-size: 1.6rem; }
+}

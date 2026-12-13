@@ -1,7 +1,16 @@
 .empty {
   text-align: center;
-  padding: 48px 16px;
+  padding: clamp(28px, 5vw, 48px) 16px;
   border: 1px dashed var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
+  overflow-wrap: anywhere;
 }
+
+.title {
+  font-size: 1.15rem;
+  font-weight: 650;
+  margin: 0;
+}
+
+.title + div { margin-top: 8px; }

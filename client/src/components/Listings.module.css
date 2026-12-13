@@ -87,3 +87,9 @@
   position: absolute;
   inset: auto 8px 0;
 }
+
+@media (max-width: 480px) {
+  .filters > div:first-child, .filters > div:nth-child(2) {
+    grid-column: 1 / -1;
+  }
+}
