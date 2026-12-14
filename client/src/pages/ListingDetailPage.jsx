@@ -63,7 +63,7 @@ function Detail({ listing }) {
           <dt>Category</dt><dd>{listing.category}</dd>
           <dt>Condition</dt><dd>{listing.condition}</dd>
           <dt>Meeting point</dt><dd>{listing.location}</dd>
-          <dt>Seller</dt><dd><Link to={`/users/${seller.id}`}>{seller.name}</Link></dd>
+          <dt>Seller</dt><dd><Link to={`/users/${seller.id}`}>{seller.name}</Link> · {seller.department}</dd>
         </dl>
         <div className={styles.row}>
           {user?.id === seller.id ? (
