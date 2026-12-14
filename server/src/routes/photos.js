@@ -37,8 +37,9 @@ photosRouter.post(
 );
 
 photosRouter.get('/:key', async (req, res) => {
-  const { key } = req.params;
-  if (!(await storage.exists(key))) throw notFound('Photo not found');
+  const photo = await storage.read(req.params.key);
+  if (!photo) throw notFound('Photo not found');
   // Keys are random and never reused, so the browser may cache a photo for a year.
-  res.sendFile(storage.filePath(key), { maxAge: '365d', immutable: true });
+  res.set('Cache-Control', 'public, max-age=31536000, immutable');
+  res.type(photo.contentType).send(photo.body);
 });

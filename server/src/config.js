@@ -11,8 +11,13 @@ function required(name) {
 
 export const config = {
   port: Number(process.env.PORT) || 3000,
-  databaseUrl: required('DATABASE_URL'),
-  jwtSecret: required('JWT_SECRET'),
+  // Read when first used: on Cloudflare Workers the database address comes from Hyperdrive instead.
+  get databaseUrl() {
+    return required('DATABASE_URL');
+  },
+  get jwtSecret() {
+    return required('JWT_SECRET');
+  },
   clientOrigin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
   uploadDir: path.resolve(process.env.UPLOAD_DIR || './uploads'),
 };
