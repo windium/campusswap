@@ -16,7 +16,7 @@ export default function ListingCard({ listing }) {
             <StatusBadge status={listing.status} />
           </div>
           <h3>{listing.title}</h3>
-          <small className="muted">{listing.category} · {listing.condition}</small>
+          <small className="muted">{listing.condition} · {listing.location}</small>
         </div>
       </Link>
       <FavoriteButton listingId={listing.id} />
