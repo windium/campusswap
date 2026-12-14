@@ -1,0 +1,26 @@
+// Cloudflare Workers deployment (proposal Part 3.9). Deploy with: npm run deploy
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "campusswap",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+
+  // The React build is served as static files; /api/* runs the Express app in src/worker.js.
+  "assets": {
+    "directory": "../client/dist",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+
+  // Neon PostgreSQL through Hyperdrive (created with --caching-disabled, so data is always fresh).
+  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "965a8ab193114eaa807e659713479cec" }],
+
+  // Listing photos.
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "campusswap-photos" }],
+
+  // JWT_SECRET is a Worker secret: npx wrangler secret put JWT_SECRET
+  "vars": { "CLIENT_ORIGIN": "https://campusswap.windium.workers.dev" },
+
+  "observability": { "enabled": true }
+}

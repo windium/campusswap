@@ -13,6 +13,7 @@ GitHub account, so the commit history shows who did what.
 - Messaging end to end: API, inbox and conversation pages, polling (F10)
 - Client base: Vite app, routing, `api/client.js`, Navbar, Zustand store, `usePolling`, StatusBadge
 - API tests (`server/tests`)
+- Deployment on Cloudflare: Worker, Hyperdrive + Neon PostgreSQL, R2, secrets (proposal 3.9)
 
 ## Ertuğrul Ünal (frontend lead) — done
 

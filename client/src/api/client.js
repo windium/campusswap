@@ -1,6 +1,7 @@
 // Every call to the API goes through this module.
 // It adds the login token and turns error responses into readable Error objects.
-export const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:3000';
+// Empty in the production build (.env.production): the API is on the same origin as the page.
+export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
 
 const TOKEN_KEY = 'campusswap.token';
 export const tokenStore = {

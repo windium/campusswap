@@ -3,6 +3,8 @@
 A second-hand marketplace for university students: list items, search and filter, save favorites,
 and agree on a deal through in-app messages. CMP309 Web Programming final project, Fall 2026–2027.
 
+**Live:** https://campusswap.windium.workers.dev
+
 | Member | Student ID | Role |
 | --- | --- | --- |
 | Selim Yazıcıoğlu | 230408041 | Backend lead, messaging |
@@ -56,6 +58,22 @@ Checks:
 
 Demo accounts after `npm run db:seed` (local testing only): `seller@demo.edu.tr`, `buyer@demo.edu.tr`,
 `student@demo.edu.tr`, all with the password `campusswap123`.
+
+## Deployment (Cloudflare)
+
+The live site runs as one Cloudflare Worker (proposal Part 3.9):
+
+- **Workers Static Assets** serves the React build, with single-page-app fallback.
+- Requests to `/api/*` run the same Express app inside the Worker (`server/src/worker.js`, `nodejs_compat`).
+- **Neon PostgreSQL** through **Hyperdrive** (query caching off), and **R2** for photos (`storage.js` switches to R2).
+- The JWT secret is a Worker secret; nothing secret is in the repository.
+
+```bash
+cd server
+npx wrangler login
+npm run deploy              # builds the client, then wrangler deploy (config: server/wrangler.jsonc)
+npx wrangler secret put JWT_SECRET   # only once
+```
 
 ## Project structure
 
