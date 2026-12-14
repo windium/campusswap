@@ -14,7 +14,7 @@ usersRouter.patch('/me', requireAuth, async (req, res) => {
   if (body.department !== undefined) {
     fields.department = v.text(body.department, 'Department', { min: 2, max: 80 });
   }
-  if (body.phone !== undefined) fields.phone = v.optionalText(body.phone, 'Phone');
+  if (body.phone !== undefined) fields.phone = v.optionalText(body.phone, 'Phone', { max: 20 });
 
   const names = Object.keys(fields);
   if (!names.length) throw badRequest('Enter a name, department or phone number');

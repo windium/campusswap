@@ -19,7 +19,7 @@ export default function EditProfilePage() {
     const issues = {
       name: checkLength(fields.name, 2, 80),
       department: checkLength(fields.department, 2, 80),
-      phone: fields.phone && checkLength(fields.phone, 1, 1000),
+      phone: fields.phone && checkLength(fields.phone, 1, 20),
     };
     setErrors(issues);
     setSaved(false);
